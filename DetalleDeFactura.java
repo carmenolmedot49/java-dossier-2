@@ -22,16 +22,16 @@ public class DetalleDeFactura {
 
         // Cálculo del total
 
-        Double total = producto1 + producto2;
+        double total = producto1 + producto2;
 
         // Impuesto del 19%
 
-        Double impuesto = total * 0.21;
+        double impuesto = total * 0.21;
 
 
         // Valor con impuesto del 19%
 
-        Double totalImpuesto = total + impuesto;
+        double totalImpuesto = total + impuesto;
 
 
         // Resultado
