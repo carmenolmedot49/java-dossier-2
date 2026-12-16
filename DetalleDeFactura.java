@@ -26,7 +26,7 @@ public class DetalleDeFactura {
 
         // Impuesto del 19%
 
-        Double impuesto = total * 0.19;
+        Double impuesto = total * 0.21;
 
 
         // Valor con impuesto del 19%
