@@ -20,16 +20,17 @@ public class DetalleDeFactura {
         double producto2 = scanner.nextDouble();
 
 
-        // Cálculo del total
+        // Cálculo del total sin impuestos
 
         double total = producto1 + producto2;
 
-        // Impuesto del 19%
+        
+        // Cálculo del impuesto del 21%
 
         double impuesto = total * 0.21;
 
 
-        // Valor con impuesto del 19%
+        // Total con impuestos incluidos
 
         double totalImpuesto = total + impuesto;
 
