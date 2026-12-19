@@ -85,10 +85,10 @@ public class MenuEstadisticasNotas {
                 case 3 -> {
                     for (i = 0; i < notas.length; i++){
                         switch (notas[i]) {
-                            case 0, 1, 2, 3, 4 -> System.out.println("Tu nota es un Suspenso");
-                            case 5, 6 -> System.out.println("Tu nota es un Aprobado");
-                            case 7, 8 -> System.out.println("Tu nota es un Notable");
-                            case 9, 10 -> System.out.println("Tu nota es un Sobresaliente");
+                            case 0, 1, 2, 3, 4 -> System.out.println("Nota " + notas[i] + ": Suspenso");
+                            case 5, 6 -> System.out.println("Nota " + notas[i] + ": Aprobado");
+                            case 7, 8 -> System.out.println("Nota " + notas[i] + ": Notable");
+                            case 9, 10 -> System.out.println("Nota " + notas[i] + ": Sobresaliente");
                             default -> System.out.println("Nota no válida");
                         }
                     }
