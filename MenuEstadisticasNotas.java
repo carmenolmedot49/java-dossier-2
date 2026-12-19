@@ -69,7 +69,7 @@ public class MenuEstadisticasNotas {
                         if (notas[i] > max) {
                              max = notas[i];
                         }
-                        if (notas[i] > min){
+                        if (notas[i] < min){
                             min = notas[i];
                         }
                     }
