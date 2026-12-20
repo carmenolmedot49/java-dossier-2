@@ -24,14 +24,14 @@ public class AlumnoAvanzado {
 
     // Métodos
 
-    // mostrarInfo()
+        // mostrarInfo()
 
     public void mostrarInfo() { // No ponemos static porque  static es para llamar al metodo sin crear un objeto pero aqui si que lo estamos creando
-        System.out.println("El alumno " + nombre + " ha sacado un " + nota);
+        System.out.println("El alumno " + nombre + " ha sacado un " + nota + ".");
     }
 
 
-    // estaAprobado() -- booleano
+        // estaAprobado() -- booleano
 
     boolean estaAprobado() {
         return nota >= 5 && nota <= 10;
@@ -49,8 +49,24 @@ public class AlumnoAvanzado {
 
         // Obtención de información
 
-        proyectos_clases_y_objetos.AlumnoAvanzado a1 = new proyectos_clases_y_objetos.AlumnoAvanzado("Carmen", 9);
-        proyectos_clases_y_objetos.AlumnoAvanzado a2 = new proyectos_clases_y_objetos.AlumnoAvanzado("Iván", 8);
+            // Alumno 1
+
+        String nombre1 = leerNombre(scanner, "Introduce el primer alumno: ");
+
+        int nota1 = leerNota(scanner, "Introduce la nota sin decimales: ");
+
+        AlumnoAvanzado a1 = new AlumnoAvanzado(nombre1, nota1); // Construimos el objeto a partir de nombre1 y nota1 obtenidos en el scanner
+
+
+            // Alumno 2
+
+        String nombre2 = leerNombre(scanner, "Introduce el segundo alumno: ");
+
+        int nota2 = leerNota(scanner, "Introduce la nota sin decimales: ");
+
+        AlumnoAvanzado a2 = new AlumnoAvanzado(nombre2, nota2);
+
+
 
         // Información sobre el alumno 1
 
@@ -85,18 +101,42 @@ public class AlumnoAvanzado {
 
     // EXCEPCIONES
 
+    // Que la nota no sea un número decimal
+
     static int leerNota (Scanner scanner, String mensaje) {
         while (true) {
             System.out.println(mensaje);
             try {
                 int numero = scanner.nextInt();
-                return numero;
+                scanner.nextLine();
+                    if (numero >= 0 && numero <= 10) {
+                        return numero;
+                    } else {
+                        System.out.println("Entrada nó valida. Introduce un número entre 0 y 10.");
+                    }
             } catch (InputMismatchException e) {
                 System.out.println("Entrada no válida, introduce un número entero.");
+                scanner.nextLine();
 
             }
         }
     }
 
 
+    // Que en el nombre se ponga un String y no otra cosa
+
+    static String leerNombre (Scanner scanner, String mensaje) {
+        while (true) {
+            System.out.println(mensaje);
+            String nombre = scanner.nextLine();
+
+            if (nombre.isEmpty()) {
+                System.out.println("El nombre no puede quedar vacío");
+            } else if (!nombre.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\\s]+$")) {
+                System.out.println("El nombre no puede contener símbolos o números. Prueba otra vez:");
+            } else {
+                return nombre;
+            }
+        }
+    }
 }
