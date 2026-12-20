@@ -1,7 +1,10 @@
+// Versión mejorada de MenuEstadisticasNotas.java: refactorizado con métodos y manejo de excepciones (try-catch).
+
 import java.util.Arrays;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
-public class MenuEstadisticasNotasConParametros {
+public class MenuEstadisticasNotasAvanzado {
     public static void main(String[] args) {
 
         // Entrada scanner
@@ -10,8 +13,7 @@ public class MenuEstadisticasNotasConParametros {
 
         // Solicitar notas
 
-        System.out.println("¿Cúantas notas vas a guardar? ");
-        int cantidad = scanner.nextInt();
+        int cantidad = ExcepcionEntero(scanner,"¿Cúantas notas vas a guardar? "); // No ponemos el scanner.nextInt() porque ya lo tenemos abajo en el metodo donde manejamos la excepcion
 
 
         // Se guardan en un array
@@ -27,12 +29,10 @@ public class MenuEstadisticasNotasConParametros {
 
             // Solicitamos las notas y si no están entre 0 y 10 las volvemos a pedir
 
-            System.out.println("Ingresa las notas redondeadas: ");
-            int nota = scanner.nextInt();
+            int nota = ExcepcionEntero(scanner, "Ingresa las notas redondeadas: ");
 
             while (nota < 0 || nota > 10 ){
-                System.out.println("Nota no válida. Las notas son entre 0 y 10. Inténtalo de nuevo: ");
-                nota = scanner.nextInt();
+                nota = ExcepcionEntero(scanner,"Nota no válida. Las notas son entre 0 y 10. Inténtalo de nuevo: ");
             }
 
             // Guardamos la nota
@@ -48,7 +48,7 @@ public class MenuEstadisticasNotasConParametros {
         while (opcion != 4) {
             mostrarMenu();
 
-            opcion = scanner.nextInt();
+            opcion = ExcepcionEntero(scanner, "Elige una opción: ");
 
             switch (opcion) {
                 case 1 -> System.out.println("Las notas son: " + Arrays.toString(notas));
@@ -71,7 +71,6 @@ public class MenuEstadisticasNotasConParametros {
         // Case 1: mostrar el menú
 
     static void mostrarMenu() {
-        System.out.println("Elige una opción: ");
         System.out.println("1. Ver notas y calificación");
         System.out.println("2. Estadísticas");
         System.out.println("3. Ver aprobados y suspensos");
@@ -128,4 +127,23 @@ public class MenuEstadisticasNotasConParametros {
 
         return suma;
     }
+
+    // Excepciones
+
+        // Como estamos solicitando números enteros, haremos un try-catch para que el programa no de error si el usuario escribe otra cosa que no sea un entero
+
+    static int ExcepcionEntero (Scanner scanner, String mensaje) {
+        while (true){
+            System.out.println(mensaje);
+            try {
+                int numero = scanner.nextInt(); // Se lee el entero y se guarda
+                return numero; // Devuelve el número y acaba el método
+            } catch (InputMismatchException e) {
+                System.out.println("Entrada no válida. Tienes que indicar un número sin decimales.");
+                scanner.nextLine(); // Limpia lo que se escribió mal para no repetir el bucle infinito.
+            }
+        }
+
+    }
+
 }
