@@ -1,6 +1,10 @@
 /* Versión mejorada de CuentaBancaria.java: refactorizado con manejo de excepciones (try-catch) y entrada de datos en consola con Scanner.
-*Avances previstos a futuro*
-* */
+
+Próximas mejoras (To-Do)
+- Elegir sobre qué cuenta operar ('c1' o 'c2') desde un menú en bucle hasta pulsar '3'.
+- Validar con 'try-catch' la opción del menú principal.
+
+*/
 
 package proyectos_clases_y_objetos;
 import java.util.InputMismatchException;
