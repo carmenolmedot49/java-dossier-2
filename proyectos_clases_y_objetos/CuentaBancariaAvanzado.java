@@ -63,10 +63,15 @@ public class CuentaBancariaAvanzado {
         String titular = leerNombre(scanner, "Imtroduce el nombre del primer titular: ");
         double saldo = leerCantidad(scanner, "Introduce el saldo inicial: ");
 
+        CuentaBancariaAvanzado c1 = new CuentaBancariaAvanzado(titular, saldo);
+
             // Titular 2
 
         String titular2 = leerNombre(scanner, "Introduce el nombre de otro titular: ");
         double saldo2 = leerCantidad(scanner, "Introduce el saldo inicial: ");
+
+        CuentaBancariaAvanzado c2 = new CuentaBancariaAvanzado(titular2, saldo2);
+
 
         // Información sobre la cuenta bancaria 1
 
@@ -78,8 +83,21 @@ public class CuentaBancariaAvanzado {
 
         System.out.println("¿Qué operación deseas realizar? ");
 
-        int opcion1 = leerOpcion(scanner, "1. Retirar");
-        int opcion2 = leerOpcion(scanner, "2. Ingresar");
+
+        int opcion1 = leerOpcion(scanner, "Elige:\n1. Retirar\n2. Ingresar");
+
+        switch (opcion1) {
+            case 1 -> c1.retirar(
+                        leerCantidad(
+                            scanner, "¿Cuánto quieres retirar?"
+                        )
+                    );
+            case 2 -> c1.ingresar(
+                        leerCantidad(
+                                scanner, "¿Cuánto quieres ingresar?"
+                        )
+                    );
+        }
 
 
         // Información sobre la cuenta bancaria 2
@@ -92,8 +110,23 @@ public class CuentaBancariaAvanzado {
 
         System.out.println("¿Qué operación deseas realizar? ");
 
-        int opcion1 = leerOpcion(scanner, "1. Retirar");
-        int opcion2 = leerOpcion(scanner, "2. Ingresar");
+
+        int opcion2 = leerOpcion(scanner, "Elige:\n1. Retirar\n2. Ingresar");
+
+        switch (opcion2) {
+            case 1 -> c2.retirar(
+                    leerCantidad(
+                            scanner, "¿Cuánto quieres retirar?"
+                    )
+            );
+            case 2 -> c2.ingresar(
+                    leerCantidad(
+                            scanner, "¿Cuánto quieres ingresar?"
+                    )
+            );
+        }
+
+
 
         // Salida scanner
 
@@ -137,6 +170,7 @@ public class CuentaBancariaAvanzado {
 
                 } catch (InputMismatchException e) {
                     System.out.println("Entrada no válida. Introduce la cantidad utilizando un número.");
+                    scanner.nextLine();
                 }
 
 
