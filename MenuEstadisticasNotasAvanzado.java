@@ -13,7 +13,7 @@ public class MenuEstadisticasNotasAvanzado {
 
         // Solicitar notas
 
-        int cantidad = ExcepcionEntero(scanner,"¿Cúantas notas vas a guardar? "); // No ponemos el scanner.nextInt() porque ya lo tenemos abajo en el metodo donde manejamos la excepcion
+        int cantidad = ExcepcionEntero(scanner, "¿Cúantas notas vas a guardar? "); // No ponemos el scanner.nextInt() porque ya lo tenemos abajo en el metodo donde manejamos la excepcion
 
 
         // Se guardan en un array
