@@ -66,7 +66,9 @@ public class MenuEstadisticasNotasConParametros {
     }
 
 
-    // Métodos del menú principal
+    // MÉTODOS
+
+        // Case 1: mostrar el menú
 
     static void mostrarMenu() {
         System.out.println("Elige una opción: ");
@@ -76,14 +78,14 @@ public class MenuEstadisticasNotasConParametros {
         System.out.println("4. Salir");
     }
 
+        // Case 2: mostrar las estadísticas: suma de las notas, nota máxima, nota mínima y media de las notas
+
     static void mostrarEstadisticas(int[] notas) {
-        int suma = 0;
+        int suma = calcularSuma(notas);
         int max = notas[0];
         int min = notas[0];
 
         for (int i = 0; i<notas.length; i++) {
-
-            suma = suma + notas[i];
 
             if (notas[i] > max) {
                 max = notas[i];
@@ -101,6 +103,8 @@ public class MenuEstadisticasNotasConParametros {
         System.out.println("Nota máxima: " + max);
     }
 
+        // Case 3: mostrar calificaciones, cuales son aprobadas, suspensas, notables y sobresalientes
+
     static void mostrarCalificaciones(int[]notas) { // Se pone int[] porque vamos a recorrer un array
         for (int i = 0; i < notas.length; i++){
             switch (notas[i]) {
@@ -111,5 +115,17 @@ public class MenuEstadisticasNotasConParametros {
                 default -> System.out.println("Nota no válida");
             }
         }
+    }
+
+    // Calcular la suma
+
+    static int calcularSuma(int[] notas) {
+        int suma = 0;
+
+        for (int i = 0; i<notas.length; i++) {
+            suma = suma + notas[i];
+        }
+
+        return suma;
     }
 }
