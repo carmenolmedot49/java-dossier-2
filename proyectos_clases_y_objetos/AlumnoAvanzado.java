@@ -1,7 +1,8 @@
 // Versión mejorada de Alumno.java: refactorizado con manejo de excepciones (try-catch) y entrada de datos en consola con Scanner.
-
-
 package proyectos_clases_y_objetos;
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
 
 public class AlumnoAvanzado {
 
@@ -22,14 +23,14 @@ public class AlumnoAvanzado {
 
     // Métodos
 
-        // mostrarInfo()
+    // mostrarInfo()
 
     public void mostrarInfo() { // No ponemos static porque  static es para llamar al metodo sin crear un objeto pero aqui si que lo estamos creando
         System.out.println("El alumno " + nombre + " ha sacado un " + nota);
     }
 
 
-        // estaAprobado() -- booleano
+    // estaAprobado() -- booleano
 
     boolean estaAprobado() {
         return nota >= 5 && nota <= 10;
@@ -40,8 +41,15 @@ public class AlumnoAvanzado {
 
     public static void main(String[] args) {
 
-        AlumnoAvanzado a1 = new AlumnoAvanzado("Carmen", 9);
-        AlumnoAvanzado a2 = new AlumnoAvanzado("Iván", 8);
+        // Entrada scanner
+
+        Scanner scanner = new Scanner(System.in);
+
+
+        // Obtención de información
+
+        proyectos_clases_y_objetos.AlumnoAvanzado a1 = new proyectos_clases_y_objetos.AlumnoAvanzado("Carmen", 9);
+        proyectos_clases_y_objetos.AlumnoAvanzado a2 = new proyectos_clases_y_objetos.AlumnoAvanzado("Iván", 8);
 
         // Información sobre el alumno 1
 
@@ -65,7 +73,29 @@ public class AlumnoAvanzado {
         }
 
 
+        // Cierre scanner
+
+        scanner.close();
+
+
 
     }
+
+
+    // EXEPCIONES
+
+    static int leerNota (Scanner scanner, String mensaje) {
+        while (true) {
+            System.out.println(mensaje);
+            try {
+                int numero = scanner.nextInt();
+                return numero;
+            } catch (InputMismatchException e) {
+                System.out.println("Entrada no válida, introduce un número entero.");
+
+            }
+        }
+    }
+
 
 }
