@@ -83,7 +83,7 @@ public class AlumnoAvanzado {
     }
 
 
-    // EXEPCIONES
+    // EXCEPCIONES
 
     static int leerNota (Scanner scanner, String mensaje) {
         while (true) {
