@@ -1,5 +1,6 @@
-// Versión mejorada de CuentaBancaria.java: refactorizado con manejo de excepciones (try-catch) y entrada de datos en consola con Scanner.
-
+/* Versión mejorada de CuentaBancaria.java: refactorizado con manejo de excepciones (try-catch) y entrada de datos en consola con Scanner.
+*Avances previstos a futuro*
+* */
 
 package proyectos_clases_y_objetos;
 import java.util.InputMismatchException;
