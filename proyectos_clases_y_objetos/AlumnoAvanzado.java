@@ -112,7 +112,7 @@ public class AlumnoAvanzado {
                     if (numero >= 0 && numero <= 10) {
                         return numero;
                     } else {
-                        System.out.println("Entrada nó valida. Introduce un número entre 0 y 10.");
+                        System.out.println("Entrada no válida. Introduce un número entre 0 y 10.");
                     }
             } catch (InputMismatchException e) {
                 System.out.println("Entrada no válida, introduce un número entero.");
