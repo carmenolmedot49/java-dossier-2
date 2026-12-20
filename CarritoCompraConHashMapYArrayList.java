@@ -57,6 +57,23 @@ public class CarritoCompraConHashMapYArrayList {
         System.out.println("Compra finalizada con los siguientes productos: " + carrito + ".");
 
 
+        // Ticket de compra
+
+        double total = 0;
+
+        System.out.println("--------");
+        System.out.println("TICKET DE COMPRA");
+        System.out.println("--------");
+
+        for (String item : carrito) {
+            double precio = productos.get(item);
+            System.out.printf("- %s: %.2f€%n", item, precio);
+            total += precio;
+        }
+
+        System.out.printf("Total a pagar: %.2f€%n", total);
+
+
         //  Salida scanner
 
         scanner.close();
