@@ -1,4 +1,5 @@
 // Versión mejorada de Alumno.java: refactorizado con manejo de excepciones (try-catch) y entrada de datos en consola con Scanner.
+
 package proyectos_clases_y_objetos;
 import java.util.InputMismatchException;
 import java.util.Scanner;
