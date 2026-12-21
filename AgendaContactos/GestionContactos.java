@@ -13,7 +13,7 @@ public class GestionContactos {
         agenda = new HashMap<>();
     }
 
-    // Método agregar()
+    // Metodo agregar()
     public boolean agregar(String nombre, int edad, String email) {
 
         if (!agenda.containsKey(email)) {
@@ -25,7 +25,7 @@ public class GestionContactos {
         }
     }
 
-    // Método buscar()
+    // Metodo buscar()
     public Contactos buscar(String email) {
         Contactos contacto = null;
 
@@ -36,7 +36,7 @@ public class GestionContactos {
         return contacto;
     }
 
-    // Método recuperarContactos()
+    // Metodo recuperarContactos()
     public Contactos[] recuperarContactos() {
 
         Contactos[] existentes = new Contactos[agenda.size()];
@@ -52,7 +52,7 @@ public class GestionContactos {
         return existentes;
     }
 
-    // Método eliminar()
+    // Metodo eliminar()
     public boolean eliminar(String email) {
 
         if (agenda.containsKey(email)) {
