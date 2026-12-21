@@ -107,7 +107,7 @@ public class Principal {
                 }
 
                           // Con la opción 5, se abandonará el programa.
-                 case 5 -> System.out.println("¡Hasta luego!");
+                case 5 -> System.out.println("¡Hasta luego!");
                 default -> System.out.println("Entrada no válida. Inténtalo de nuevo.");
             }
 
