@@ -197,4 +197,38 @@ public class GestionPedidos {
         return total;
     }
 
+
+
+
+
+
+
+    // Metodo pedidosEntreFechas()
+    public Pedidos[] pedidosEntreFechas(LocalDate fechaInicio, LocalDate fechaFin) {
+
+        // Recuperamos todos los pedidos del fichero.
+        Pedidos[] pedidos = recuperarPedidos();
+
+        // Creamos un ArrayList vacío para almacenar los pedidos encontrados.
+        ArrayList<Pedidos> pedidosEncontrados = new ArrayList<>();
+
+        // Recorremos todos los pedidos.
+        for (Pedidos pedido : pedidos) {
+
+            // Comprobamos si la fecha está dentro del intervalo indicado, incluyendo ambas fechas.
+            if ((pedido.getFecha().isAfter(fechaInicio) || pedido.getFecha().isEqual(fechaInicio)) &&
+                    (pedido.getFecha().isBefore(fechaFin) || pedido.getFecha().isEqual(fechaFin))) {
+
+                // Añadimos el pedido al ArrayList.
+                pedidosEncontrados.add(pedido);
+            }
+        }
+
+        // Convertimos el ArrayList en un array de objetos Pedidos y lo devolvemos.
+        return pedidosEncontrados.toArray(new Pedidos[0]);
+    }
+
+
+    
+
 }
